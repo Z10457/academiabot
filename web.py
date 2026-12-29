@@ -4,6 +4,19 @@ from main import run_agent
 from db import new_client
 from main import run_agent, build_config  
 from tools import make_tools  
+
+st.set_page_config(page_title="Academia Agent", page_icon="📚", layout="centered")
+
+st.markdown(  # draws raw HTML/CSS onto the page
+    """
+    <style>
+    h1 { color: #14B8A6 !important; text-align: center; }  /* teal, centered page title; !important beats Streamlit's own heading color */
+    .stButton > button { border-radius: 20px; }  /* pill-shaped buttons */
+    .stCaption, [data-testid="stCaptionContainer"] { text-align: center; }  /* centers the tagline under the title */
+    </style>
+    """,
+    unsafe_allow_html=True,  # lets the raw style block through; safe because it's your own text
+)
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
