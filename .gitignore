@@ -7,10 +7,12 @@ wheels/
 *.egg-info
 .env
 
+*.db
+
 # Virtual environments
 .venv
 
-assighments.json
+assignments.json
 
 uploads/
 

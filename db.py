@@ -18,6 +18,10 @@ def new_client():
 
 
 
+def set_completed(client, assignment_id, completed):
+    client.table("assignments").update({"completed": completed}).eq("id", assignment_id).execute()
+    
+
 def assignment_exists(client, course, assignment_name, due_date):  # client = the logged-in Supabase client; the rest describe one assignment
     result = (  # parentheses let one long chain of calls span several lines
         client.table("assignments")  
